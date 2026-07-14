@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
+import api from "../services/api";
 
 function Login() {
     const [username, setUsername] = useState("");
@@ -11,22 +12,19 @@ function Login() {
         evento.preventDefault();
         setError("");
 
+        const dadosForm = new URLSearchParams();
+        dadosForm.append("username", username);
+        dadosForm.append("password", password);
+
         try {
-            const answer = await fetch("http://localhost:5174/login", {
-                method: "POST",
-                hearders: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password }),
+            const answer = await api.post("/login", dadosForm, {
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
             });
 
-            if (!answer.ok) {
-                throw new Error("Usuário ou senha inválidos");
-            }
-
-            const dados = await answer.json();
-            localStorage.setItem("token", dados.access_token);
-            navigate("/todos");
+            localStorage.setItem("token", answer.data.access_token);
+            navigate("/todo");
         } catch (error) {
-            setError(error.message);
+            setError("Usuário ou senha inválidos");
         }
     }
 

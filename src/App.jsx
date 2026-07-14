@@ -5,6 +5,7 @@ const ToDoList = lazy(() => import("./components/ToDoList"));
 const NewForm = lazy(() => import("./components/NewForm"));
 const Welcome = lazy(() => import("./components/Welcome"));
 const Login = lazy(() => import("./components/Login"));
+const Register = lazy(() => import("./components/Register"));
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Welcome />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/todo" element={<ToDoList />} />
         <Route path="/new" element={<NewForm />} />
       </Routes>

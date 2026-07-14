@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import todolist from "../assets/todolist.png";
 
 function Welcome() {
     return (
@@ -17,9 +18,11 @@ function Welcome() {
                     <h1 className="text-6xl font-bold text-[#4A4A4A] mb-4">To-Do List</h1>
                     <p className="text-xl text-[#4A4A4A]">Ideal para organizar o seu dia a dia</p>
                 </div>
-                <div className="w-[420px] h-[320px] bg-white/50 border-2 border-dashed border-[#90CAF9] rounded-2xl flex items-center justify-center">
-                    <span className="text-[#90CAF9] font-semibold">Imagem do projeto</span>
-                </div>
+                <img
+                    src={todolist}
+                    alt="Prévia do aplicativo To Do List"
+                    className="w-[420px] rounded-2xl shadow-lg"
+                />
             </main>
            </div> 
     );
